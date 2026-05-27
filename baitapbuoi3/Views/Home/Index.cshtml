@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<section class="sm-hero">
+    <h1>Welcome to ASP.NET MVC</h1>
+    <p>Nền tảng quản lý sinh viên và thư viện sách — giao diện hiện đại, dễ sử dụng cho môi trường giáo dục.</p>
+    <div class="sm-hero-actions">
+        <a class="btn btn-sm-outline-light" asp-controller="Book" asp-action="Index">
+            <i class="bi bi-book me-2"></i>Xem danh sách sách
+        </a>
+        <a class="btn btn-sm-primary" asp-controller="Student" asp-action="Info" style="background:#fff;color:var(--sm-primary);">
+            <i class="bi bi-person-badge me-2"></i>Thông tin sinh viên
+        </a>
+    </div>
+</section>
+
+<div class="sm-feature-grid">
+    <a class="sm-feature-card" asp-controller="Home" asp-action="About">
+        <div class="sm-feature-icon purple"><i class="bi bi-person"></i></div>
+        <h3>Giới thiệu</h3>
+        <p>Xem thông tin sinh viên và hồ sơ cá nhân.</p>
+    </a>
+    <a class="sm-feature-card" asp-controller="Home" asp-action="Contact">
+        <div class="sm-feature-icon blue"><i class="bi bi-envelope"></i></div>
+        <h3>Liên hệ</h3>
+        <p>Email và kênh liên lạc hỗ trợ sinh viên.</p>
+    </a>
+    <a class="sm-feature-card" asp-controller="Book" asp-action="Index">
+        <div class="sm-feature-icon green"><i class="bi bi-journal-text"></i></div>
+        <h3>Quản lý sách</h3>
+        <p>Danh sách, chi tiết và thêm sách mới.</p>
+    </a>
+    <a class="sm-feature-card" asp-controller="Student" asp-action="Info">
+        <div class="sm-feature-icon amber"><i class="bi bi-mortarboard"></i></div>
+        <h3>Thông tin SV</h3>
+        <p>ViewBag, ViewData và Model trong MVC.</p>
+    </a>
+    <a class="sm-feature-card" asp-controller="Account" asp-action="Login">
+        <div class="sm-feature-icon rose"><i class="bi bi-shield-lock"></i></div>
+        <h3>Đăng nhập</h3>
+        <p>Form GET/POST và xác thực tài khoản.</p>
+    </a>
+    <a class="sm-feature-card" asp-controller="Book" asp-action="Create">
+        <div class="sm-feature-icon cyan"><i class="bi bi-plus-circle"></i></div>
+        <h3>Thêm sách</h3>
+        <p>Form nhập liệu kèm validation.</p>
+    </a>
+</div>

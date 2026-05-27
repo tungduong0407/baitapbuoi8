@@ -1,0 +1,12 @@
+@{
+    var title = ViewData["PageTitle"] as string ?? ViewData["Title"]?.ToString() ?? "";
+    var subtitle = ViewData["PageSubtitle"] as string;
+}
+
+<div class="sm-page-header">
+    <h1>@title</h1>
+    @if (!string.IsNullOrEmpty(subtitle))
+    {
+        <p class="sm-breadcrumb">@Html.Raw(subtitle)</p>
+    }
+</div>

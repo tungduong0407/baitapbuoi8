@@ -1,0 +1,43 @@
+@model Book
+
+@{
+    ViewData["Title"] = Model.Name;
+    ViewData["PageTitle"] = "Chi tiết sách";
+    ViewData["PageSubtitle"] = $"<a asp-controller=\"Home\" asp-action=\"Index\">Trang chủ</a> / <a asp-action=\"Index\">Sách</a> / {Model.Name}";
+}
+
+<partial name="_PageHeader" />
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="sm-card">
+            <div class="sm-card-header">
+                <h2><i class="bi bi-book"></i> @Model.Name</h2>
+            </div>
+            <div class="sm-card-body">
+                <div class="sm-detail-grid">
+                    <div class="sm-detail-item">
+                        <div class="label">Mã sách</div>
+                        <div class="value">#@Model.Id</div>
+                    </div>
+                    <div class="sm-detail-item">
+                        <div class="label">Tên sách</div>
+                        <div class="value" style="font-size:1rem;">@Model.Name</div>
+                    </div>
+                    <div class="sm-detail-item">
+                        <div class="label">Giá</div>
+                        <div class="value text-success">$@Model.Price.ToString("N0")</div>
+                    </div>
+                </div>
+                <div class="sm-gap-actions">
+                    <a class="btn btn-sm-secondary" asp-action="Index">
+                        <i class="bi bi-arrow-left me-1"></i>Quay lại danh sách
+                    </a>
+                    <a class="btn btn-sm-primary" asp-action="Create">
+                        <i class="bi bi-plus-lg me-1"></i>Thêm sách khác
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

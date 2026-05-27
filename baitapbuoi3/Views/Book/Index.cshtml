@@ -1,0 +1,52 @@
+@model IEnumerable<Book>
+
+@{
+    ViewData["Title"] = "Quản lý sách";
+    ViewData["PageTitle"] = "Book Management";
+    ViewData["PageSubtitle"] = "<a asp-controller=\"Home\" asp-action=\"Index\">Trang chủ</a> / Quản lý sách";
+    var books = Model.ToList();
+}
+
+<partial name="_PageHeader" />
+
+<div class="sm-toolbar">
+    <p class="sm-text-muted mb-0">
+        <i class="bi bi-journal-bookmark me-1"></i>
+        Tổng cộng <strong>@books.Count</strong> đầu sách
+    </p>
+    <a class="btn btn-sm-primary" asp-action="Create">
+        <i class="bi bi-plus-lg me-1"></i>Thêm sách mới
+    </a>
+</div>
+
+<div class="sm-card">
+    <div class="sm-table-wrap">
+        <table class="sm-table">
+            <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Tên sách</th>
+                    <th>Giá ($)</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var b in books)
+            {
+                <tr>
+                    <td><span class="sm-id-badge">@b.Id</span></td>
+                    <td>
+                        <span class="fw-semibold">@b.Name</span>
+                    </td>
+                    <td><span class="sm-price-badge">@b.Price.ToString("N0")</span></td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-sm-secondary py-1 px-3" asp-action="Detail" asp-route-id="@b.Id">
+                            <i class="bi bi-eye me-1"></i>Chi tiết
+                        </a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
