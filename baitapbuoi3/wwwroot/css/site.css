@@ -586,3 +586,263 @@ body {
 .form-control:focus {
   outline: none;
 }
+
+/* Layout with sidebar */
+.sm-layout {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - 64px);
+}
+
+.sm-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--sm-surface);
+  border-right: 1px solid var(--sm-border);
+  padding: 1.25rem 0.75rem;
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .sm-sidebar { display: block; }
+}
+
+.sm-sidebar-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sm-text-muted);
+  padding: 0 0.75rem 0.75rem;
+}
+
+.sm-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  color: var(--sm-text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.15rem;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sm-sidebar-link:hover {
+  background: #f1f5f9;
+  color: var(--sm-primary);
+}
+
+.sm-sidebar-link.active {
+  background: #ede9fe;
+  color: var(--sm-primary);
+  font-weight: 600;
+}
+
+.sm-main-content {
+  flex: 1;
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+  min-width: 0;
+}
+
+.sm-welcome-badge {
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.sm-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1e1b4b, #4338ca);
+  padding: 1rem;
+}
+
+/* Book card partial */
+.sm-book-card {
+  background: var(--sm-surface);
+  border: 1px solid var(--sm-border);
+  border-radius: var(--sm-radius-lg);
+  box-shadow: var(--sm-shadow);
+  overflow: hidden;
+  height: 100%;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.sm-book-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sm-shadow-lg);
+}
+
+.sm-book-card-cover {
+  height: 180px;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.sm-book-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sm-book-card-icon {
+  background: linear-gradient(135deg, #ede9fe, #e0f2fe);
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--sm-primary);
+}
+
+.sm-image-preview-wrap {
+  border: 1px dashed var(--sm-border);
+  border-radius: var(--sm-radius);
+  padding: 0.75rem;
+  background: #f8fafc;
+  text-align: center;
+}
+
+.sm-image-preview {
+  max-width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.sm-image-preview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--sm-text-muted);
+  font-size: 0.8rem;
+  padding: 1.5rem;
+}
+
+.sm-image-preview-placeholder i {
+  font-size: 1.75rem;
+  opacity: 0.5;
+}
+
+.sm-book-card-body {
+  padding: 1.25rem;
+}
+
+.sm-book-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+}
+
+.sm-book-card-price {
+  color: var(--sm-success);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* Product images */
+.sm-product-img {
+  width: 100%;
+  max-height: 160px;
+  object-fit: cover;
+  border-radius: var(--sm-radius);
+}
+
+.sm-product-img-lg {
+  max-width: 280px;
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: var(--sm-radius);
+}
+
+.sm-product-gallery {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.sm-product-thumbs {
+  display: flex;
+  gap: 0.4rem;
+  overflow: hidden;
+}
+
+.sm-product-thumb {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--sm-border);
+}
+
+.sm-product-more {
+  min-width: 52px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: var(--sm-text-muted);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.sm-product-placeholder {
+  height: 120px;
+  background: #f1f5f9;
+  border-radius: var(--sm-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: var(--sm-text-muted);
+}
+
+/* Dashboard stats */
+.sm-stat-card {
+  background: var(--sm-surface);
+  border: 1px solid var(--sm-border);
+  border-radius: var(--sm-radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--sm-shadow);
+  height: 100%;
+}
+
+.sm-stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.sm-stat-icon.purple { background: #ede9fe; color: #7c3aed; }
+.sm-stat-icon.blue { background: #e0f2fe; color: #0284c7; }
+.sm-stat-icon.green { background: #d1fae5; color: #059669; }
+
+.sm-stat-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.sm-stat-label {
+  font-size: 0.85rem;
+  color: var(--sm-text-muted);
+}

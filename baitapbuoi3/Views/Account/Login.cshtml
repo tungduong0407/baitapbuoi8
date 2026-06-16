@@ -1,40 +1,64 @@
+@model LoginViewModel
 @{
     ViewData["Title"] = "Đăng nhập";
-    ViewData["PageTitle"] = "Đăng nhập hệ thống";
-    ViewData["PageSubtitle"] = "<a asp-controller=\"Home\" asp-action=\"Index\">Trang chủ</a> / Đăng nhập";
+    Layout = null;
 }
-
-<partial name="_PageHeader" />
-
-<div class="sm-auth-wrapper">
-    <div class="sm-card sm-auth-card">
-        <div class="sm-card-body">
-            <div class="text-center mb-4">
-                <div class="sm-feature-icon purple mx-auto" style="width:56px;height:56px;">
-                    <i class="bi bi-shield-lock"></i>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập - StudentManagement</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="sm-login-page">
+    <div class="sm-auth-wrapper">
+        <div class="sm-card sm-auth-card">
+            <div class="sm-card-body">
+                <div class="text-center mb-4">
+                    <div class="sm-feature-icon purple mx-auto" style="width:56px;height:56px;">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+                    <h1 class="h4 fw-bold mt-2">Đăng nhập hệ thống</h1>
                 </div>
-                <p class="sm-text-muted small mb-0">Nhập thông tin tài khoản để tiếp tục</p>
-            </div>
 
-            <form method="post" asp-controller="Account" asp-action="Login">
-                <div class="mb-3">
-                    <label class="sm-form-label" for="username">Tên đăng nhập</label>
-                    <input type="text" class="form-control sm-form-control" id="username" name="username"
-                           placeholder="Nhập username" autocomplete="username" required />
-                </div>
-                <div class="mb-4">
-                    <label class="sm-form-label" for="password">Mật khẩu</label>
-                    <input type="password" class="form-control sm-form-control" id="password" name="password"
-                           placeholder="Nhập mật khẩu" autocomplete="current-password" required />
-                </div>
-                <button type="submit" class="btn btn-sm-primary w-100 py-2">
-                    <i class="bi bi-box-arrow-in-right me-2"></i>Đăng nhập
-                </button>
-            </form>
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">@TempData["Error"]</div>
+                }
 
-            <div class="sm-form-hint mt-4 mb-0">
-                <strong>Gợi ý demo:</strong> username <code>admin</code>, password <code>123</code>
+                <form asp-action="Login" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+                    <div class="mb-3">
+                        <label asp-for="Username" class="sm-form-label"></label>
+                        <input asp-for="Username" class="form-control sm-form-control" placeholder="admin hoặc student" />
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="sm-form-label"></label>
+                        <input asp-for="Password" class="form-control sm-form-control" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                    <div class="mb-4 form-check">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label"></label>
+                    </div>
+                    <button type="submit" class="btn btn-sm-primary w-100 py-2">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Đăng nhập
+                    </button>
+                </form>
+
+                <div class="sm-form-hint mt-4 mb-0">
+                    <strong>Admin:</strong> admin / 123<br />
+                    <strong>User:</strong> student / 123
+                </div>
             </div>
         </div>
     </div>
-</div>
+    <partial name="_ValidationScriptsPartial" />
+</body>
+</html>

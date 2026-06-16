@@ -1,0 +1,63 @@
+@{
+    var inputId = ViewData["InputId"] as string ?? "imageUrl";
+    var previewId = ViewData["PreviewId"] as string ?? "imagePreview";
+    var currentImage = ViewData["CurrentImage"] as string;
+    var label = ViewData["Label"] as string ?? "Link ảnh trực tiếp (URL)";
+}
+
+<div class="mb-3">
+    <label class="sm-form-label" for="@inputId">@label</label>
+    <input type="url" name="imageUrl" id="@inputId" class="form-control sm-form-control"
+           placeholder="https://example.com/anh-san-pham.jpg"
+           value="@(ViewData["ImageUrlValue"])" />
+    <small class="sm-text-muted">Dán link ảnh từ internet (http/https) hoặc upload file bên dưới</small>
+</div>
+
+<div class="sm-image-preview-wrap mb-3" id="@(previewId)Wrap">
+    <img id="@previewId" src="@(currentImage ?? "")" alt="Xem trước ảnh"
+         class="sm-image-preview @(string.IsNullOrEmpty(currentImage) ? "d-none" : "")" />
+    <div id="@(previewId)Placeholder" class="sm-image-preview-placeholder @(string.IsNullOrEmpty(currentImage) ? "" : "d-none")">
+        <i class="bi bi-image"></i>
+        <span>Chưa có ảnh — nhập URL để xem trước</span>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const input = document.getElementById('@inputId');
+        const img = document.getElementById('@previewId');
+        const placeholder = document.getElementById('@(previewId)Placeholder');
+        if (!input || !img) return;
+
+        function showPreview(url) {
+            if (!url) {
+                img.classList.add('d-none');
+                placeholder?.classList.remove('d-none');
+                return;
+            }
+            img.src = url;
+            img.onload = () => {
+                img.classList.remove('d-none');
+                placeholder?.classList.add('d-none');
+            };
+            img.onerror = () => {
+                img.classList.add('d-none');
+                placeholder?.classList.remove('d-none');
+            };
+        }
+
+        input.addEventListener('input', () => showPreview(input.value.trim()));
+        input.addEventListener('change', () => showPreview(input.value.trim()));
+
+        const fileInput = input.closest('form')?.querySelector('input[type="file"][name="image"]');
+        if (fileInput) {
+            fileInput.addEventListener('change', () => {
+                const file = fileInput.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = e => showPreview(e.target?.result);
+                reader.readAsDataURL(file);
+            });
+        }
+    })();
+</script>

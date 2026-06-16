@@ -1,0 +1,140 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Thanh toán";
+    ViewData["PageTitle"] = "Thông tin thanh toán";
+    string FormatVnd(decimal amount) => $"{amount:N0} đ";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/cart.css" asp-append-version="true" />
+}
+
+<div class="cart-page">
+    <div class="cart-header">
+        <div>
+            <span class="cart-badge">Checkout Stage</span>
+            <h1 class="cart-title">Thông tin thanh toán</h1>
+        </div>
+        <span class="cart-meta font-monospace">Step 2 of 3</span>
+    </div>
+
+    <div class="cart-breadcrumb">
+        <a asp-action="Index"><i class="bi bi-check-circle me-1"></i>Giỏ hàng</a>
+        <i class="bi bi-chevron-right text-muted" style="font-size:0.6rem"></i>
+        <span class="active">2. Thông tin thanh toán</span>
+    </div>
+
+    <form asp-action="Checkout" method="post">
+        @Html.AntiForgeryToken()
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="cart-panel">
+                    <h3 class="cart-summary-title">Địa chỉ giao hàng</h3>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="cart-form-label">Họ và Tên <span class="req">*</span></label>
+                            <input asp-for="FullName" class="cart-form-control @(ViewData.ModelState["FullName"]?.Errors.Count > 0 ? "is-invalid" : "")" placeholder="Nhập họ và tên" />
+                            <span asp-validation-for="FullName" class="cart-field-error"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="cart-form-label">Số điện thoại <span class="req">*</span></label>
+                            <input asp-for="Phone" class="cart-form-control @(ViewData.ModelState["Phone"]?.Errors.Count > 0 ? "is-invalid" : "")" placeholder="0987654321" />
+                            <span asp-validation-for="Phone" class="cart-field-error"></span>
+                        </div>
+                        <div class="col-12">
+                            <label class="cart-form-label">Địa chỉ nhận sách <span class="req">*</span></label>
+                            <input asp-for="Address" class="cart-form-control @(ViewData.ModelState["Address"]?.Errors.Count > 0 ? "is-invalid" : "")" placeholder="Số nhà, tên đường, quận/huyện..." />
+                            <span asp-validation-for="Address" class="cart-field-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="border-top pt-4">
+                        <h3 class="cart-summary-title mb-3">Phương thức thanh toán</h3>
+
+                        <label class="cart-payment-option">
+                            <input type="radio" asp-for="PaymentMethod" value="cod" />
+                            <div>
+                                <span class="cart-payment-title">Thanh toán khi nhận sách (COD)</span>
+                                <span class="cart-payment-desc">Kiểm tra sách kỹ trước khi gửi thanh toán tiền</span>
+                            </div>
+                        </label>
+
+                        <label class="cart-payment-option">
+                            <input type="radio" asp-for="PaymentMethod" value="vnpay" />
+                            <div>
+                                <span class="cart-payment-title">Cổng thanh toán điện tử VNPay</span>
+                                <span class="cart-payment-desc">Quét mã QR bằng ứng dụng ngân hàng hoặc ví VNPay</span>
+                            </div>
+                            <i class="bi bi-qr-code-scan cart-payment-qr-icon"></i>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="cart-panel cart-panel--sticky">
+                    <h3 class="cart-summary-title">Chi tiết đơn hàng</h3>
+
+                    @foreach (var item in Model.Cart.Items)
+                    {
+                        <div class="cart-checkout-item">
+                            @if (!string.IsNullOrEmpty(item.ImagePath))
+                            {
+                                <img src="@item.ImagePath" alt="@item.Title" class="cart-checkout-thumb" loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="cart-checkout-thumb cart-checkout-thumb--placeholder">
+                                    <i class="bi @item.CoverIcon"></i>
+                                </div>
+                            }
+                            <div class="cart-checkout-item-info">
+                                <span class="cart-checkout-item-title">@item.Title × @item.Quantity</span>
+                                <strong>@FormatVnd(item.LineTotal)</strong>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="cart-summary-row mt-2">
+                        <span>Phí vận chuyển</span>
+                        <strong>@FormatVnd(Model.Cart.ShippingFee)</strong>
+                    </div>
+                    <div class="cart-summary-total">
+                        <span>Tổng thanh toán</span>
+                        <span class="amount">@FormatVnd(Model.Cart.Total)</span>
+                    </div>
+
+                    <button type="submit" class="cart-cta" id="btnCheckout">
+                        <i class="bi bi-lock" style="font-size:0.65rem"></i>
+                        <span id="btnCheckoutText">Xác nhận đặt hàng</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const radios = document.querySelectorAll('input[name="PaymentMethod"]');
+        const btnText = document.getElementById('btnCheckoutText');
+        const btnIcon = document.querySelector('#btnCheckout i');
+
+        function updateCheckoutBtn() {
+            const vnpay = document.querySelector('input[name="PaymentMethod"]:checked')?.value === 'vnpay';
+            if (vnpay) {
+                btnText.textContent = 'Tiếp tục — Quét mã QR VNPay';
+                btnIcon.className = 'bi bi-qr-code-scan';
+            } else {
+                btnText.textContent = 'Xác nhận đặt hàng';
+                btnIcon.className = 'bi bi-lock';
+                btnIcon.style.fontSize = '0.65rem';
+            }
+        }
+
+        radios.forEach(r => r.addEventListener('change', updateCheckoutBtn));
+        updateCheckoutBtn();
+    </script>
+}

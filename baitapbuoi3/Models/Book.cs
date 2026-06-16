@@ -11,5 +11,8 @@ namespace StudentManagement.Models
 
         [Range(0.01, double.MaxValue, ErrorMessage = "Giá phải lớn hơn 0")]
         public double Price { get; set; }
+
+        [Url(ErrorMessage = "Link ảnh phải là URL hợp lệ (http/https)")]
+        public string? ImagePath { get; set; }
     }
 }

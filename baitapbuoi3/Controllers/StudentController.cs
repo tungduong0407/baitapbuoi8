@@ -1,8 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StudentManagement.Models;
 
 namespace StudentManagement.Controllers
 {
+    [AllowAnonymous]
     public class StudentController : Controller
     {
         public IActionResult Info()

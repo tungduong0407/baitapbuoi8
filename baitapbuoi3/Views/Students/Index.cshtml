@@ -1,0 +1,83 @@
+@model StudentListViewModel
+@{
+    ViewData["Title"] = "Quản lý sinh viên";
+    ViewData["PageTitle"] = "Danh sách sinh viên (SchoolDB)";
+    string SortLink(string col) {
+        var next = Model.SortOrder == $"{col}_asc" ? $"{col}_desc" : $"{col}_asc";
+        return Url.Action("Index", new { search = Model.Search, page = Model.Page, sortOrder = next }) ?? "#";
+    }
+}
+
+<partial name="_PageHeader" />
+
+<div class="sm-card mb-3">
+    <div class="sm-card-body">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-6">
+                <label class="sm-form-label">Tìm theo tên hoặc email</label>
+                <input name="search" value="@Model.Search" class="form-control sm-form-control" placeholder="Nhập từ khóa..." />
+            </div>
+            <div class="col-md-3">
+                <label class="sm-form-label">Sắp xếp</label>
+                <select name="sortOrder" class="form-select sm-form-control">
+                    <option value="name_asc" selected="@(Model.SortOrder=="name_asc")">Tên A→Z</option>
+                    <option value="name_desc" selected="@(Model.SortOrder=="name_desc")">Tên Z→A</option>
+                    <option value="email_asc" selected="@(Model.SortOrder=="email_asc")">Email A→Z</option>
+                    <option value="email_desc" selected="@(Model.SortOrder=="email_desc")">Email Z→A</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-sm-primary w-100"><i class="bi bi-search me-1"></i>Tìm kiếm</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="sm-toolbar">
+    <span class="sm-text-muted">@Model.TotalCount sinh viên — Trang @Model.Page/@Model.TotalPages</span>
+    <a class="btn btn-sm-primary" asp-action="Create"><i class="bi bi-plus-lg me-1"></i>Thêm sinh viên</a>
+</div>
+
+<div class="sm-card">
+    <div class="sm-table-wrap">
+        <table class="sm-table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th><a href="@SortLink("name")" class="text-decoration-none">Tên ↕</a></th>
+                    <th><a href="@SortLink("email")" class="text-decoration-none">Email ↕</a></th>
+                    <th>Tuổi</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var s in Model.Students)
+            {
+                <tr>
+                    <td><span class="sm-id-badge">@s.Id</span></td>
+                    <td class="fw-semibold">@s.Name</td>
+                    <td>@s.Email</td>
+                    <td>@s.Age</td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-sm-secondary" asp-action="Details" asp-route-id="@s.Id">Chi tiết</a>
+                        <a class="btn btn-sm btn-sm-secondary" asp-action="Edit" asp-route-id="@s.Id">Sửa</a>
+                        <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@s.Id">Xóa</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<nav class="mt-3 d-flex justify-content-center gap-1 flex-wrap">
+    <a class="btn btn-sm btn-sm-secondary @(Model.Page<=1?"disabled":"")"
+       asp-action="Index" asp-route-search="@Model.Search" asp-route-sortOrder="@Model.SortOrder" asp-route-page="@(Model.Page-1)">Previous</a>
+    @for (var i = 1; i <= Model.TotalPages; i++)
+    {
+        <a class="btn btn-sm @(i==Model.Page?"btn-sm-primary":"btn-sm-secondary")"
+           asp-action="Index" asp-route-search="@Model.Search" asp-route-sortOrder="@Model.SortOrder" asp-route-page="@i">@i</a>
+    }
+    <a class="btn btn-sm btn-sm-secondary @(Model.Page>=Model.TotalPages?"disabled":"")"
+       asp-action="Index" asp-route-search="@Model.Search" asp-route-sortOrder="@Model.SortOrder" asp-route-page="@(Model.Page+1)">Next</a>
+</nav>

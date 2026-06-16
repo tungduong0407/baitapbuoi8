@@ -15,17 +15,36 @@
                 <h2><i class="bi bi-plus-circle"></i> Nhập thông tin sách</h2>
             </div>
             <div class="sm-card-body">
-                <form method="post" novalidate>
+                <form method="post" enctype="multipart/form-data" novalidate>
                     <div class="mb-3">
                         <label class="sm-form-label" asp-for="Name">Tên sách</label>
                         <input asp-for="Name" class="form-control sm-form-control" placeholder="VD: Clean Code" />
                         <span asp-validation-for="Name" class="text-danger"></span>
                     </div>
-                    <div class="mb-4">
+                    <div class="mb-3">
                         <label class="sm-form-label" asp-for="Price">Giá ($)</label>
                         <input asp-for="Price" class="form-control sm-form-control" placeholder="VD: 25" type="number" step="0.01" min="0" />
                         <span asp-validation-for="Price" class="text-danger"></span>
                     </div>
+
+                    <div class="mb-3">
+                        <label class="sm-form-label" asp-for="ImagePath">Link ảnh trực tiếp (URL)</label>
+                        <input asp-for="ImagePath" class="form-control sm-form-control" id="bookImageUrl"
+                               placeholder="https://images.unsplash.com/photo-..." />
+                        <span asp-validation-for="ImagePath" class="text-danger"></span>
+                    </div>
+                    <div class="sm-image-preview-wrap mb-3">
+                        <img id="bookImagePreview" src="" alt="Xem trước" class="sm-image-preview d-none" />
+                        <div id="bookImagePreviewPlaceholder" class="sm-image-preview-placeholder">
+                            <i class="bi bi-image"></i><span>Xem trước ảnh bìa sách</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="sm-form-label">Hoặc upload file ảnh (jpg/png)</label>
+                        <input type="file" name="image" accept=".jpg,.jpeg,.png" class="form-control sm-form-control" />
+                    </div>
+
                     <div class="d-flex gap-2 flex-wrap">
                         <button type="submit" class="btn btn-sm-primary">
                             <i class="bi bi-check-lg me-1"></i>Lưu sách
@@ -40,4 +59,19 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const input = document.getElementById('bookImageUrl');
+            const img = document.getElementById('bookImagePreview');
+            const ph = document.getElementById('bookImagePreviewPlaceholder');
+            if (!input || !img) return;
+            const show = url => {
+                if (!url) { img.classList.add('d-none'); ph?.classList.remove('d-none'); return; }
+                img.src = url;
+                img.onload = () => { img.classList.remove('d-none'); ph?.classList.add('d-none'); };
+                img.onerror = () => { img.classList.add('d-none'); ph?.classList.remove('d-none'); };
+            };
+            input.addEventListener('input', () => show(input.value.trim()));
+        })();
+    </script>
 }

@@ -1,0 +1,39 @@
+@model Student
+@{
+    ViewData["Title"] = "Sửa sinh viên";
+    ViewData["PageTitle"] = "Sửa: " + Model.Name;
+}
+
+<partial name="_PageHeader" />
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="sm-card">
+            <div class="sm-card-body">
+                <form asp-action="Edit" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <div class="mb-3">
+                        <label asp-for="Name" class="sm-form-label"></label>
+                        <input asp-for="Name" class="form-control sm-form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="sm-form-label"></label>
+                        <input asp-for="Email" class="form-control sm-form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Age" class="sm-form-label"></label>
+                        <input asp-for="Age" class="form-control sm-form-control" />
+                        <span asp-validation-for="Age" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-sm-primary">Cập nhật</button>
+                    <a asp-action="Index" class="btn btn-sm-secondary">Hủy</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

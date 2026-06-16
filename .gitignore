@@ -361,3 +361,12 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# App runtime files
+*.db
+*.db-shm
+*.db-wal
+baitapbuoi3/wwwroot/uploads/**/*.jpg
+baitapbuoi3/wwwroot/uploads/**/*.jpeg
+baitapbuoi3/wwwroot/uploads/**/*.png
+!baitapbuoi3/wwwroot/uploads/**/.gitkeep

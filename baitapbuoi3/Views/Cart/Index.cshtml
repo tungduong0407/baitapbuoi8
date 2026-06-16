@@ -1,0 +1,103 @@
+@model CartViewModel
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    ViewData["PageTitle"] = "Giỏ hàng của bạn";
+    string FormatVnd(decimal amount) => $"{amount:N0} đ";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/cart.css" asp-append-version="true" />
+}
+
+<div class="cart-page">
+    <div class="cart-header">
+        <div>
+            <span class="cart-badge">Enterprise Cart</span>
+            <h1 class="cart-title">Giỏ hàng của bạn</h1>
+        </div>
+        <span class="cart-meta">@Model.TotalBooks sản phẩm</span>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="cart-panel">
+                <div class="cart-table-head d-none d-lg-grid">
+                    <div>SẢN PHẨM SÁCH</div>
+                    <div class="col-qty">SỐ LƯỢNG</div>
+                    <div class="col-total">TỔNG TIỀN</div>
+                </div>
+
+                @foreach (var item in Model.Items)
+                {
+                    <div class="cart-item">
+                        <div class="cart-item-product">
+                            @if (!string.IsNullOrEmpty(item.ImagePath))
+                            {
+                                <div class="cart-cover">
+                                    <img src="@item.ImagePath" alt="@item.Title" />
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="cart-cover" style="background: @item.CoverGradient">
+                                    <i class="bi @item.CoverIcon"></i>
+                                </div>
+                            }
+                            <div>
+                                <h4 class="cart-item-title">@item.Title</h4>
+                                <p class="cart-item-subtitle">@(item.Subtitle ?? "—")</p>
+                                <p class="cart-item-price">@FormatVnd(item.Price)</p>
+                                <form asp-action="Remove" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="key" value="@item.Key" />
+                                    <button type="submit" class="cart-remove-btn">Xóa</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="cart-qty">
+                            <form asp-action="UpdateQuantity" method="post" class="cart-qty-control">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="key" value="@item.Key" />
+                                <button type="submit" name="quantity" value="@(item.Quantity - 1)" class="cart-qty-btn">−</button>
+                                <span class="cart-qty-value">@item.Quantity</span>
+                                <button type="submit" name="quantity" value="@(item.Quantity + 1)" class="cart-qty-btn">+</button>
+                            </form>
+                        </div>
+
+                        <div class="cart-line-total">@FormatVnd(item.LineTotal)</div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="cart-panel cart-panel--sticky">
+                <h3 class="cart-summary-title">Tóm tắt thanh toán</h3>
+                <div class="cart-summary-row">
+                    <span>Tạm tính (@Model.TotalBooks sách)</span>
+                    <strong>@FormatVnd(Model.Subtotal)</strong>
+                </div>
+                <div class="cart-summary-row">
+                    <span>Phí vận chuyển</span>
+                    <strong>@FormatVnd(Model.ShippingFee)</strong>
+                </div>
+                @if (Model.Discount > 0)
+                {
+                    <div class="cart-summary-row">
+                        <span>Giảm giá</span>
+                        <strong>-@FormatVnd(Model.Discount)</strong>
+                    </div>
+                }
+                <div class="cart-summary-total">
+                    <span>Tổng cộng</span>
+                    <span class="amount">@FormatVnd(Model.Total)</span>
+                </div>
+
+                <a asp-action="Checkout" class="cart-cta">
+                    Tiến hành thanh toán <i class="bi bi-arrow-right" style="font-size:0.65rem"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

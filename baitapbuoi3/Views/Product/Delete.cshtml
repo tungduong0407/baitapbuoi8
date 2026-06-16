@@ -1,0 +1,19 @@
+@model Product
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+    ViewData["PageTitle"] = "Xác nhận xóa";
+}
+
+<partial name="_PageHeader" />
+
+<div class="sm-card">
+    <div class="sm-card-body">
+        <p>Bạn có chắc muốn xóa <strong>@Model.Name</strong>?</p>
+        <form asp-action="Delete" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Xóa</button>
+            <a asp-action="Index" class="btn btn-sm-secondary">Hủy</a>
+        </form>
+    </div>
+</div>

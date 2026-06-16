@@ -1,0 +1,81 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["PageTitle"] = "Dashboard thống kê";
+    ViewData["PageSubtitle"] = "Tổng quan hệ thống";
+}
+
+<partial name="_PageHeader" />
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="sm-stat-card">
+            <div class="sm-stat-icon purple"><i class="bi bi-box-seam"></i></div>
+            <div>
+                <div class="sm-stat-value">@Model.TotalProducts</div>
+                <div class="sm-stat-label">Tổng sản phẩm</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="sm-stat-card">
+            <div class="sm-stat-icon blue"><i class="bi bi-people"></i></div>
+            <div>
+                <div class="sm-stat-value">@Model.TotalUsers</div>
+                <div class="sm-stat-label">Tổng user</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="sm-stat-card">
+            <div class="sm-stat-icon green"><i class="bi bi-currency-dollar"></i></div>
+            <div>
+                <div class="sm-stat-value">$@Model.TotalRevenue.ToString("N0")</div>
+                <div class="sm-stat-label">Tổng doanh thu</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="sm-card">
+            <div class="sm-card-header"><h2><i class="bi bi-bar-chart"></i> Doanh thu theo sản phẩm</h2></div>
+            <div class="sm-card-body"><canvas id="barChart" height="120"></canvas></div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="sm-card">
+            <div class="sm-card-header"><h2><i class="bi bi-pie-chart"></i> Phân loại</h2></div>
+            <div class="sm-card-body"><canvas id="pieChart" height="200"></canvas></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        const labels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ChartLabels));
+        const revenues = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ChartRevenues));
+        const pieLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PieLabels));
+        const pieCounts = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PieCounts));
+
+        new Chart(document.getElementById('barChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{ label: 'Giá ($)', data: revenues, backgroundColor: '#6366f1', borderRadius: 8 }]
+            },
+            options: { responsive: true, plugins: { legend: { display: false } } }
+        });
+
+        new Chart(document.getElementById('pieChart'), {
+            type: 'pie',
+            data: {
+                labels: pieLabels,
+                datasets: [{ data: pieCounts, backgroundColor: ['#6366f1','#06b6d4','#10b981','#f59e0b','#ef4444'] }]
+            },
+            options: { responsive: true }
+        });
+    </script>
+}

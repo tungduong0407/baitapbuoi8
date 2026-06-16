@@ -1,0 +1,45 @@
+@model Product
+@{
+    ViewData["Title"] = "Thêm sản phẩm";
+    ViewData["PageTitle"] = "Thêm sản phẩm";
+}
+
+<partial name="_PageHeader" />
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="sm-card">
+            <div class="sm-card-body">
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="mb-3">
+                        <label asp-for="Name" class="sm-form-label"></label>
+                        <input asp-for="Name" class="form-control sm-form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Price" class="sm-form-label"></label>
+                        <input asp-for="Price" class="form-control sm-form-control" />
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Category" class="sm-form-label"></label>
+                        <input asp-for="Category" class="form-control sm-form-control" />
+                    </div>
+
+                    <partial name="_ImageUrlInput" />
+
+                    <div class="mb-3">
+                        <label class="sm-form-label">Hoặc upload file (jpg/png)</label>
+                        <input type="file" name="images" accept=".jpg,.jpeg,.png" class="form-control sm-form-control" multiple />
+                    </div>
+                    <button type="submit" class="btn btn-sm-primary">Lưu</button>
+                    <a asp-action="Index" class="btn btn-sm-secondary">Hủy</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

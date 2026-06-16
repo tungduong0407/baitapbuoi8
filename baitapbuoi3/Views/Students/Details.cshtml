@@ -1,0 +1,19 @@
+@model Student
+@{
+    ViewData["Title"] = Model.Name;
+    ViewData["PageTitle"] = "Chi tiết sinh viên";
+}
+
+<partial name="_PageHeader" />
+
+<div class="sm-card">
+    <div class="sm-card-body">
+        <ul class="sm-info-list">
+            <li><span class="label">Id</span><span class="value">@Model.Id</span></li>
+            <li><span class="label">Tên</span><span class="value">@Model.Name</span></li>
+            <li><span class="label">Email</span><span class="value">@Model.Email</span></li>
+            <li><span class="label">Tuổi</span><span class="value">@Model.Age</span></li>
+        </ul>
+        <a asp-action="Index" class="btn btn-sm-secondary mt-3">Quay lại</a>
+    </div>
+</div>

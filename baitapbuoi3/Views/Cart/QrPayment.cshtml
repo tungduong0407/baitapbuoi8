@@ -1,0 +1,100 @@
+@model VnPayQrViewModel
+@{
+    ViewData["Title"] = "Thanh toán QR";
+    ViewData["PageTitle"] = "Quét mã VNPay";
+    string FormatVnd(decimal amount) => $"{amount:N0} đ";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/cart.css" asp-append-version="true" />
+}
+
+<div class="cart-page">
+    <div class="cart-header">
+        <div>
+            <span class="cart-badge">VNPay QR</span>
+            <h1 class="cart-title">Thanh toán trực tuyến</h1>
+        </div>
+        <span class="cart-meta font-monospace">Step 2.5 of 3</span>
+    </div>
+
+    <div class="cart-breadcrumb">
+        <a asp-action="Index">Giỏ hàng</a>
+        <i class="bi bi-chevron-right text-muted" style="font-size:0.6rem"></i>
+        <a asp-action="Checkout">Thông tin thanh toán</a>
+        <i class="bi bi-chevron-right text-muted" style="font-size:0.6rem"></i>
+        <span class="active">Quét mã QR</span>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7">
+            <div class="vnpay-qr-card">
+                <div class="vnpay-qr-header">
+                    <div class="vnpay-logo">
+                        <i class="bi bi-qr-code-scan"></i>
+                        <span>VNPay QR</span>
+                    </div>
+                    <span class="vnpay-order-code">@Model.OrderCode</span>
+                </div>
+
+                <p class="vnpay-qr-desc">
+                    Vui lòng quét mã bên dưới bằng ứng dụng ngân hàng hoặc ví VNPay để hoàn tất giao dịch.
+                </p>
+
+                <div class="vnpay-qr-body">
+                    <img src="@Model.QrImageUrl"
+                         alt="Mã QR thanh toán VNPay"
+                         class="vnpay-qr-image" />
+                    <div class="vnpay-qr-amount">@FormatVnd(Model.Total)</div>
+                    <div class="vnpay-qr-customer">
+                        <i class="bi bi-person me-1"></i>@Model.CustomerName
+                    </div>
+                </div>
+
+                <div class="vnpay-qr-timer">
+                    <i class="bi bi-clock me-1"></i>
+                    Mã QR hết hạn sau <strong id="qrCountdown">@Model.ExpireMinutes:00</strong>
+                </div>
+
+                <div class="vnpay-qr-actions">
+                    <form asp-action="ConfirmQrPayment" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="vnpay-btn-confirm">
+                            <i class="bi bi-check-circle me-1"></i> Xác nhận đã thanh toán thành công
+                        </button>
+                    </form>
+                    <form asp-action="CancelQrPayment" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="vnpay-btn-cancel">Hủy và quay lại</button>
+                    </form>
+                </div>
+
+                <details class="vnpay-qr-details">
+                    <summary>Nội dung mã QR (VietQR demo)</summary>
+                    <code>@Model.PaymentContent</code>
+                </details>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    (function () {
+        let seconds = @Model.ExpireMinutes * 60;
+        const el = document.getElementById('qrCountdown');
+        const tick = setInterval(() => {
+            seconds--;
+            if (seconds <= 0) {
+                clearInterval(tick);
+                el.textContent = '00:00';
+                el.closest('.vnpay-qr-timer').classList.add('expired');
+                return;
+            }
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            el.textContent = `${m}:${s.toString().padStart(2, '0')}`;
+        }, 1000);
+    })();
+</script>
+}

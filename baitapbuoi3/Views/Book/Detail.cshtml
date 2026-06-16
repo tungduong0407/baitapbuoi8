@@ -11,31 +11,51 @@
 <div class="row justify-content-center">
     <div class="col-lg-8">
         <div class="sm-card">
-            <div class="sm-card-header">
-                <h2><i class="bi bi-book"></i> @Model.Name</h2>
-            </div>
             <div class="sm-card-body">
-                <div class="sm-detail-grid">
-                    <div class="sm-detail-item">
-                        <div class="label">Mã sách</div>
-                        <div class="value">#@Model.Id</div>
+                <div class="row g-4 align-items-center">
+                    <div class="col-md-4 text-center">
+                        @if (!string.IsNullOrEmpty(Model.ImagePath))
+                        {
+                            <img src="@Model.ImagePath" alt="@Model.Name" class="sm-product-img-lg" loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="sm-product-placeholder" style="height:220px;display:flex;align-items:center;justify-content:center;">
+                                <i class="bi bi-book" style="font-size:3rem;"></i>
+                            </div>
+                        }
                     </div>
-                    <div class="sm-detail-item">
-                        <div class="label">Tên sách</div>
-                        <div class="value" style="font-size:1rem;">@Model.Name</div>
+                    <div class="col-md-8">
+                        <h2 class="h4 fw-bold mb-3"><i class="bi bi-book"></i> @Model.Name</h2>
+                        <div class="sm-detail-grid">
+                            <div class="sm-detail-item">
+                                <div class="label">Mã sách</div>
+                                <div class="value">#@Model.Id</div>
+                            </div>
+                            <div class="sm-detail-item">
+                                <div class="label">Giá</div>
+                                <div class="value text-success">$@Model.Price.ToString("N0")</div>
+                            </div>
+                        </div>
+                        <div class="sm-gap-actions mt-4">
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <form asp-controller="Cart" asp-action="AddBook" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@Model.Id" />
+                                    <input type="hidden" name="name" value="@Model.Name" />
+                                    <input type="hidden" name="price" value="@Model.Price" />
+                                    <input type="hidden" name="imagePath" value="@Model.ImagePath" />
+                                    <button type="submit" class="btn btn-sm-primary">
+                                        <i class="bi bi-cart-plus me-1"></i>Thêm vào giỏ hàng
+                                    </button>
+                                </form>
+                            }
+                            <a class="btn btn-sm-secondary" asp-action="Index">
+                                <i class="bi bi-arrow-left me-1"></i>Quay lại
+                            </a>
+                        </div>
                     </div>
-                    <div class="sm-detail-item">
-                        <div class="label">Giá</div>
-                        <div class="value text-success">$@Model.Price.ToString("N0")</div>
-                    </div>
-                </div>
-                <div class="sm-gap-actions">
-                    <a class="btn btn-sm-secondary" asp-action="Index">
-                        <i class="bi bi-arrow-left me-1"></i>Quay lại danh sách
-                    </a>
-                    <a class="btn btn-sm-primary" asp-action="Create">
-                        <i class="bi bi-plus-lg me-1"></i>Thêm sách khác
-                    </a>
                 </div>
             </div>
         </div>

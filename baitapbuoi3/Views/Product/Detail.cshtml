@@ -1,0 +1,42 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+    ViewData["PageTitle"] = Model.Name;
+}
+
+<partial name="_PageHeader" />
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="sm-card">
+            <div class="sm-card-body text-center">
+                @if (Model.Images.Count > 0)
+                {
+                    <div class="sm-product-detail-gallery mb-3">
+                        <img src="@Model.Images[0]" class="sm-product-img-lg" alt="@Model.Name" />
+                        @if (Model.Images.Count > 1)
+                        {
+                            <div class="sm-product-thumbs justify-content-center mt-2">
+                                @foreach (var imagePath in Model.Images.Skip(1))
+                                {
+                                    <img src="@imagePath" alt="@Model.Name" class="sm-product-thumb" />
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+                <h2 class="h4">@Model.Name</h2>
+                <p class="sm-price-badge d-inline-block">$@Model.Price.ToString("N0")</p>
+                <p class="sm-text-muted">Danh mục: @(Model.Category ?? "—")</p>
+                <div class="d-flex gap-2 justify-content-center mt-3 flex-wrap">
+                    <form asp-controller="Cart" asp-action="AddProduct" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <button type="submit" class="btn btn-sm-primary"><i class="bi bi-cart-plus me-1"></i>Thêm vào giỏ hàng</button>
+                    </form>
+                    <a asp-action="Index" class="btn btn-sm-secondary">Quay lại</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

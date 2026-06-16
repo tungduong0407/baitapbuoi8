@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    ViewData["PageTitle"] = "Giỏ hàng";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/cart.css" asp-append-version="true" />
+}
+
+<div class="cart-page">
+    <div class="cart-empty">
+        <div class="cart-empty-icon">
+            <i class="bi bi-box-seam"></i>
+        </div>
+        <h2>Giỏ sách của bạn hiện rỗng</h2>
+        <p>
+            Hãy lấp đầy giỏ hàng của bạn bằng hàng triệu tựa sách tri thức giá trị nhất tại kho sách của chúng tôi.
+        </p>
+        <a asp-controller="Product" asp-action="Index" class="cart-cta" style="display:inline-flex;width:auto;padding:0.65rem 1.25rem;">
+            Mua sắm ngay
+        </a>
+    </div>
+</div>

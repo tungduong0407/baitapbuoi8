@@ -1,0 +1,39 @@
+@model Book
+
+<div class="sm-book-card">
+    @if (!string.IsNullOrEmpty(Model.ImagePath))
+    {
+        <div class="sm-book-card-cover">
+            <img src="@Model.ImagePath" alt="@Model.Name" loading="lazy" />
+        </div>
+    }
+    else
+    {
+        <div class="sm-book-card-icon">
+            <i class="bi bi-book-half"></i>
+        </div>
+    }
+    <div class="sm-book-card-body">
+        <span class="sm-id-badge mb-2">#@Model.Id</span>
+        <h3 class="sm-book-card-title">@Model.Name</h3>
+        <p class="sm-book-card-price">$@Model.Price.ToString("N0")</p>
+        <div class="d-flex flex-column gap-2">
+            <a class="btn btn-sm btn-sm-primary w-100" asp-controller="Book" asp-action="Detail" asp-route-id="@Model.Id">
+                <i class="bi bi-eye me-1"></i>Xem chi tiết
+            </a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form asp-controller="Cart" asp-action="AddBook" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <input type="hidden" name="name" value="@Model.Name" />
+                    <input type="hidden" name="price" value="@Model.Price" />
+                    <input type="hidden" name="imagePath" value="@Model.ImagePath" />
+                    <button type="submit" class="btn btn-sm btn-sm-secondary w-100">
+                        <i class="bi bi-cart-plus me-1"></i>Thêm giỏ
+                    </button>
+                </form>
+            }
+        </div>
+    </div>
+</div>
