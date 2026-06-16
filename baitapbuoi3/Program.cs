@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
@@ -6,7 +7,13 @@ using StudentManagement.Models;
 using StudentManagement.Repositories;
 using StudentManagement.Services;
 
-var builder = WebApplication.CreateBuilder(args);
+var projectRoot = FindProjectRoot();
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+{
+    Args = args,
+    ContentRootPath = projectRoot,
+    WebRootPath = Path.Combine(projectRoot, "wwwroot")
+});
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("SchoolDB")));
@@ -90,4 +97,47 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
+OpenBrowserWhenStarted(app);
+
 app.Run();
+
+static void OpenBrowserWhenStarted(WebApplication app)
+{
+    if (!OperatingSystem.IsWindows())
+    {
+        return;
+    }
+
+    app.Lifetime.ApplicationStarted.Register(() =>
+    {
+        var url = app.Urls.FirstOrDefault(u => u.StartsWith("http://", StringComparison.OrdinalIgnoreCase))
+            ?? app.Urls.FirstOrDefault()
+            ?? "http://localhost:5000";
+
+        Process.Start(new ProcessStartInfo
+        {
+            FileName = url,
+            UseShellExecute = true
+        });
+    });
+}
+
+static string FindProjectRoot()
+{
+    foreach (var startPath in new[] { Directory.GetCurrentDirectory(), AppContext.BaseDirectory })
+    {
+        var current = new DirectoryInfo(startPath);
+        while (current != null)
+        {
+            if (File.Exists(Path.Combine(current.FullName, "baitapbuoi3.csproj"))
+                && Directory.Exists(Path.Combine(current.FullName, "wwwroot")))
+            {
+                return current.FullName;
+            }
+
+            current = current.Parent;
+        }
+    }
+
+    return Directory.GetCurrentDirectory();
+}
